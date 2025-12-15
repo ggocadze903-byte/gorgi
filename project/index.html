@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unique Brand Stories</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #fafafa;
+            color: #222;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links .btn {
+            background: white;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+
+        .container {
+            height: 100vh;
+            background: url('images.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .container h1 {
+            font-size: 120px;
+            font-weight: bold;
+        }
+
+        .container h2 {
+            font-size: 24px;
+            max-width: 800px;
+            margin: 20px 0 50px;
+        }
+
+
+        .btn, .btn1 {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 18px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.5s;
+        }
+
+        .btn:hover, .btn1:hover {
+            background: lightgray;
+            transform: translateY(-10px);
+        }
+
+
+        .services-selection {
+            padding: 100px 40px;
+            background: #fff;
+        }
+
+        .services {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-box {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .service-box span {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .service-box h3 {
+            font-size: 22px;
+            margin: 15px 0;
+        }
+
+        .service-box p {
+            color: #555;
+            font-size: 16px;
+        }
+
+
+        .about-section {
+            background: #0a0a0a;
+            color: white;
+            padding: 100px 40px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-left {
+            flex: 1;
+        }
+
+        .about-left h1 {
+            font-size: 60px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .about-left h1 span {
+            background: linear-gradient(90deg, #00e4ff, #ff00c8);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .about-left p {
+            font-size: 18px;
+            color: #bbb;
+            margin-bottom: 40px;
+        }
+
+        .about-right {
+            flex: 1;
+        }
+
+        .about-right img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 40px;
+        }
+
+        .grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 80px 40px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .newsletter {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .newsletter button {
+            padding: 0 20px;
+            background: #00e4ff;
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+        }
+
+
+        @media (max-width: 992px) {
+            .container h1 { font-size: 90px; }
+            .services, .about-content { flex-direction: column; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                display: none;
+            }
+
+            .container h1 { font-size: 60px; }
+            .container h2 { font-size: 18px; }
+
+            .services { flex-direction: column; }
+            .grid { grid-template-columns: 1fr; }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container h1 { font-size: 45px; }
+            .btn, .btn1 { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Brand</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="singup.html" class="btn">Sign up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <div class="container">
+        <h1>Unique brand Stories</h1>
+        <h2>if you need to redesign your new visual strategy, ux structure or you do have some cool ideas for collaboration.</h2>
+        <a href="text.html" class="btn">about us</a>
+    </div>
+
+
+    <section class="services-selection">
+        <div class="services">
+            <div class="service-box">
+                <span>01</span>
+                <h3>UI & UX Design</h3>
+                <p>Nullam imperdiet, sem at fringilla lobortis, sem nibhfinia ignilit dictum nisi maipe erderst, sem at fringilglibnifia ignilit</p>
+            </div>
+            <div class="service-box">
+                <span>02</span>
+                <h3>Web development</h3>
+                <p>Nullam imperdiet, sem at fringilla lobortis, sem nibhfinia ignilit dictum nisi maipe erderst, sem at fringilglibnifia ignilit</p>
+            </div>
+            <div class="service-box">
+                <span>03</span>
+                <h3>Busines Analiysis</h3>
+                <p>Nullam imperdiet, sem at fringilla lobortis, sem nibhfinia ignilit dictum nisi maipe erderst, sem at fringilglibnifia ignilit</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="about-section">
+        <div class="about-content">
+            <div class="about-left">
+                <h1><span>Creative design for your brand</span></h1>
+                <p>Nullam imperdiet, sem at fringilla lobortis, sem nibhfinia ignilit dictum nisi maipe erderst, sem at fringilglibnifia ignilit</p>
+                <a href="text12.html" class="btn1">read more</a>
+            </div>
+            <div class="about-right">
+                <img src="foto.jpg" alt="About Image">
+            </div>
+        </div>
+    </section>
+
+
+    <div class="grid">
+        <img src="photo.jpg" alt="Gallery 1">
+        <img src="flower.jpg" alt="Gallery 2">
+        <img src="shose.jpg" alt="Gallery 3">
+        <img src="shose.jpg" alt="Gallery 4">
+        <img src="cake.avif" alt="Gallery 5">
+        <img src="photo.jpg" alt="Gallery 6">
+    </div>
+
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul class="contact-list">
+                    <li class="contact-item">Officeal Address: 504 White St., Dawsonville, GA 30534, New York</li>
+                    <li class="contact-item">Email Us: support@gmail.com</li>
+                    <li class="contact-item">Call Us: +87986451666</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Recent News</h3>
+                <p>The Start-Up Ultimate Guide to Make Your WordPress Journal.<br><small>14 sep 2020</small></p>
+                <p>How to create a modern portfolio demo quickly.<br><small>14 sep 2020</small></p>
+            </div>
+            <div class="footer-col">
+                <h3>Ruko</h3>
+                <p>© 2020, Ruko template. Made with passion by UI-THEMEZ.</p>
+                <form class="newsletter">
+                    <input type="email" placeholder="Type Your Email">
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Made with ❤️ &nbsp; | &nbsp; UI-Themez &nbsp; • &nbsp; Privacy Policy &nbsp; • &nbsp; Terms
+        </div>
+    </footer>
+
+</body>
+</html>
